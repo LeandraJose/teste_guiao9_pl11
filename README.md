@@ -1,31 +1,39 @@
-# PES — Avaliação do Guião 9 (Profiling)
+# Avaliação — Guião 9 (Profiling) — ramo `fc64987`
 
-Neste repositório existe um ramo com o vosso número de aluno. Nesse ramo está um programa Java
-que demora demasiado tempo a correr e um FlameGraph (`perfil.svg`) desse programa (ao fazer
-fork, garantam que copiam todos os ramos e não apenas o `main`). O vosso trabalho é
+Este ramo é só teu. Contém um programa Java com 21 classes e 76 funções,
+espalhadas por vários pacotes em `src/`. Cada função escreve uma linha no ecrã e chama outras
+funções. Quase todas são instantâneas, mas o programa demora cerca de **15 segundos** a
+correr: **há funções desnecessariamente lentas**.
 
-1. usar o FlameGraph para descobrir as funções responsáveis pela lentidão,
-2. corrigi-las e fazer commit das alterações,
-3. fazer push do vosso ramo,
-4. abrir um PR para o repositório original.
+O ficheiro **`perfil.svg`** é um FlameGraph do programa, obtido com `perf` e com as ferramentas
+FlameGraph, tal como no guião 9. Como na
+avaliação não têm acesso a `sudo`, **não precisam de voltar a recolher o perfil**: usem o SVG.
 
-Requisitos: JDK 17+ e git. Não façam push para o `main` nem para ramos de outros colegas.
-A avaliação é automática.
+## O que fazer
 
-Leiam com atenção o README do vosso ramo. Tem as regras e os critérios de avaliação.
+1. Abram `perfil.svg` e identifiquem as funções onde o programa passa quase todo o
+   tempo.
+2. Encontrem essas funções no código e **corrijam-nas** para que deixem de ser lentas. Leiam o
+   código com atenção, incluindo os comentários. Em alguns casos o problema está na forma como a
+   função é chamada, e não na própria função.
+3. Confirmem com `./run.sh`: a última linha mostra o tempo total.
+4. Façam commit e push do vosso ramo e abram um PR para o
+   repositório original, com o ramo `fc64987` como base.
 
-Antes de começar, confirmem que:
+## Regras
 
-1. Têm sessão iniciada no GitHub,
-2. Têm um Personal Access Token.
-3. Configuraram o vosso nome e email neste computador (podem usar o script `setup.sh`;
-   corram-no sem argumentos para ver como se usa).
+- Só podem alterar **os ficheiros que contêm as funções lentas** e, se for preciso, **o ficheiro
+  onde essas funções são chamadas**.
+- O que o programa escreve no ecrã tem de ficar **exatamente igual** (exceto o tempo). Não apaguem
+  chamadas a funções nem linhas `System.out.println`.
+- Não mudem nomes de pacotes, classes ou métodos.
+- `src/pt/ul/fc/Principal.java` não pode ser alterado.
 
-Para mudar para o vosso ramo:
+## Comandos
 
+Compilar e executar (ou simplesmente `./run.sh`):
+
+```bash
+javac -encoding UTF-8 -d out $(find src -name '*.java')
+java -Xmx128m -cp out pt.ul.fc.Principal
 ```
-git fetch origin
-git checkout <numero-de-aluno>
-```
-
-Boa sorte!
