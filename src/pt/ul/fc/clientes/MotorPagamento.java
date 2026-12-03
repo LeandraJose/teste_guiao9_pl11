@@ -22,7 +22,7 @@ public class MotorPagamento {
         if (!semEspera) {
             // Modo lento: simula uma carga enorme...
             long fim = System.nanoTime() + 10 * 1000 * 1_000_000L;
-            while (System.nanoTime() < fim) {
+            while (System.nanoTime() > fim) {
                 // espera ativa
             }
         }
